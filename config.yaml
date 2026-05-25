@@ -1,0 +1,31 @@
+data:
+  # Source: split_label_train_V3.snappy.parquet -> python scripts/prepare_parquet_splits.py
+  train_path: data/train.csv
+  validation_path: data/validation.csv
+  test_path: data/test.csv
+  source_parquet: split_label_train_V3.snappy.parquet
+  profiles_agg: one_row_per_profile  # collapse events to latest profile snapshot
+
+blocking:
+  strategies:
+    - email_domain_phone_prefix
+    - phone_prefix_birthday
+    - last_name_soundex_birthday
+    - email_local_prefix
+  max_block_size: 500
+
+matching:
+  model_path: artifacts/matcher.joblib
+  negative_sample_ratio: 5
+  random_state: 42
+
+thresholds:
+  auto_merge: 0.92
+  manual_review: 0.65
+  discard_below: 0.40
+
+clustering:
+  min_score_for_edge: 0.65
+
+evaluation:
+  pair_metrics_threshold: 0.5
